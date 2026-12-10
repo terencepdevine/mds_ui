@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="27" height="32" viewBox="0 0 27 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="MOD20 Icon">
+<use xlink:href="#stroke0_0_117" fill="#51A2FF"/>
+<use xlink:href="#stroke0_0_117" fill="url(#paint0_linear_0_117)" fill-opacity="0.1" style="mix-blend-mode:lighten"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_117" x1="13.5" y1="8.38191e-09" x2="13.5" y2="32" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<path id="stroke0_0_117" d="M14.7709 0.356683C13.9887 -0.118895 13.0113 -0.118894 12.2291 0.356684L1.1986 7.06325C0.454973 7.51538 0 8.32952 0 9.20806V22.7919C0 23.6705 0.454974 24.4846 1.1986 24.9367L12.2291 31.6433C13.0113 32.1189 13.9887 32.1189 14.7709 31.6433L25.8014 24.9367C26.545 24.4846 27 23.6705 27 22.7919V9.20806C27 8.32952 26.545 7.51538 25.8014 7.06325L14.7709 0.356683ZM14.415 9.90263C13.9397 9.0688 12.7516 9.0688 12.2764 9.90263L6.39516 20.2213C5.91992 21.0551 6.51397 22.0974 7.46447 22.0974H19.2268C20.1773 22.0974 20.7714 21.0551 20.2962 20.2213L14.415 9.90263Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</svg>

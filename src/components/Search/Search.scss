@@ -1,0 +1,71 @@
+@use "../../styles/mixins/typography" as *;
+
+// Search component styles
+// Uses BEM methodology and CSS custom properties
+// Figma: MDS.Components.Web — "Search" (instance 127:1157 in System / Header)
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3, 8px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 512px;
+  padding: var(--spacing-3, 8px) var(--spacing-5, 16px);
+  border-radius: var(--radius-pill, 9999px);
+  background-color: var(--background-secondary, #161619);
+  cursor: text;
+
+  // Not in the Figma design: focus ring on the whole pill
+  &:focus-within {
+    outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+    outline-offset: 2px;
+  }
+
+  // Sized in CSS so an app's global img rules can't stretch it
+  &__icon {
+    display: block;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+  }
+
+  // Text/XS/Italic
+  &__input {
+    @include text(xs, italic);
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: var(--content-primary, #ffffff);
+
+    &::placeholder {
+      color: var(--content-tertiary, #b3b3b3);
+      opacity: 1;
+    }
+
+    // Hide the browser's own clear button; Escape and the keyboard cover it
+    &::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+  }
+
+  &__shortcut {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--spacing-2, 4px);
+  }
+
+  // Text/XS/Italic
+  &__key {
+    @include text(xs, italic);
+    padding: var(--spacing-2, 4px) var(--spacing-3, 8px);
+    border-radius: var(--radius-s, 4px);
+    background-color: var(--surface-l1, #121214);
+    color: var(--content-tertiary, #b3b3b3);
+  }
+}

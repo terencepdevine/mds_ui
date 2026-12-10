@@ -1,5 +1,23 @@
-// Spacing tokens - To be populated from Figma design system
+// Spacing tokens, from the Figma "spacing" collection ("spacing/3" -> --spacing-3)
 :root {
-  // TODO: Add spacing variables from Figma (see CLAUDE.md about --spacing-*)
-  --radius-m: 8px;
+  --spacing-1: 2px;
+  --spacing-2: 4px;
+  --spacing-3: 8px;
+  --spacing-4: 12px;
+  --spacing-5: 16px;
+  --spacing-6: 20px;
+  --spacing-7: 24px;
+  --spacing-8: 28px;
+  --spacing-9: 32px;
+  --spacing-10: 40px;
+  --spacing-11: 48px;
+  --spacing-12: 56px;
+  --spacing-13: 64px;
+  --spacing-14: 72px;
+  --spacing-15: 80px;
+  --spacing-16: 88px;
+  --spacing-17: 96px;
+  --spacing-18: 104px;
+  --spacing-19: 112px;
+  --spacing-20: 120px;
 }

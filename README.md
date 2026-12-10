@@ -137,7 +137,6 @@ src/
 │   │   ├── _spacing.scss
 │   │   ├── _typography.scss
 │   │   └── _shadows.scss
-│   ├── _reset.scss            # CSS reset
 │   └── index.scss             # Main styles entry
 ├── utils/
 │   ├── cn.ts                  # Classname utility

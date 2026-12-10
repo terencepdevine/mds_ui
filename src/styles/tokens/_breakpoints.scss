@@ -1,0 +1,11 @@
+// Breakpoint tokens, from the Figma "Layout" collection ("Breakpoint/XL" -> xl).
+// These are SCSS values, not CSS custom properties, because var() can't be
+// used in @media conditions. Use them through the bp() mixin in
+// styles/mixins/_breakpoints.scss.
+$breakpoints: (
+  s: 393px,
+  m: 768px,
+  l: 1024px,
+  xl: 1440px,
+  xxl: 1700px,
+);

@@ -1,0 +1,19 @@
+// Border tokens, from the Figma "Border" collection.
+// "Radius/M" -> --radius-m. "Width/M" -> --border-width-m (the "border-"
+// prefix keeps it from reading as a layout width).
+:root {
+  --radius-xs: 2px;
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+  // Figma stores 50 (a number); 50% makes it a circle at any size
+  --radius-round: 50%;
+
+  --border-width-xs: 1px;
+  --border-width-s: 1.5px;
+  --border-width-m: 2px;
+  --border-width-l: 4px;
+  --border-width-xl: 8px;
+}

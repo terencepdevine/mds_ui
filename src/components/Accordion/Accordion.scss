@@ -1,3 +1,5 @@
+@use "../../styles/mixins/typography" as *;
+
 // Accordion component styles
 // Uses BEM methodology and CSS custom properties
 // Figma: MDS.Components.Web — node 94:462
@@ -11,9 +13,9 @@
 .accordion-item {
   display: flex;
   flex-direction: column;
-  gap: 8px; // Figma: spacing/3
-  padding-block: 8px; // Figma: spacing/3
-  border-bottom: 1px solid var(--border-secondary, #999999);
+  gap: var(--spacing-3, 8px);
+  padding-block: var(--spacing-3, 8px);
+  border-bottom: var(--border-width-xs, 1px) solid var(--border-secondary, #2d2d31);
 
   &__trigger {
     display: flex;
@@ -25,24 +27,20 @@
     background: none;
     cursor: pointer;
     text-align: left;
-    color: var(--content-primary, #161619);
+    color: var(--content-primary, #ffffff);
 
     &:focus-visible {
-      outline: 2px solid var(--content-primary, #161619);
+      outline: var(--border-width-m, 2px) solid var(--content-primary, #ffffff);
       outline-offset: 2px;
     }
   }
 
   // Heading/M
   &__headline {
+    @include heading(m);
     flex: 1 0 0;
     min-width: 0;
     overflow-wrap: break-word;
-    font-family: var(--font-family-heading, "Rubik", sans-serif);
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.5px;
   }
 
   &__icon {
@@ -59,13 +57,10 @@
 
   // Text/M/Regular
   &__content {
+    @include text(m);
     width: 100%;
     overflow-wrap: break-word;
-    font-family: var(--font-family-body, "Nunito Sans", sans-serif);
-    font-size: 18px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: var(--content-secondary, #27272a);
+    color: var(--content-secondary, #e6e6e6);
     font-variation-settings: "YTLC" 500, "wdth" 100;
   }
 }

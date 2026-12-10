@@ -1,0 +1,34 @@
+@use "sass:map";
+@use "../tokens/breakpoints" as tokens;
+
+// Media query mixin for the breakpoint tokens
+// Usage:
+//   @include bp(m) { ... }       // min-width: 768px (mobile-first)
+//   @include bp(m, max) { ... }  // below 768px
+//   @include bp(m, l) { ... }    // from 768px up to (not including) 1024px
+@function breakpoint($name) {
+  $value: map.get(tokens.$breakpoints, $name);
+
+  @if $value == null {
+    @error "Breakpoint '#{$name}' not found. Use one of: #{map.keys(tokens.$breakpoints)}";
+  }
+
+  @return $value;
+}
+
+@mixin bp($min, $max: null) {
+  @if $max == max {
+    // 0.02px below the breakpoint so the ranges never overlap
+    @media (max-width: #{breakpoint($min) - 0.02px}) {
+      @content;
+    }
+  } @else if $max != null {
+    @media (min-width: breakpoint($min)) and (max-width: #{breakpoint($max) - 0.02px}) {
+      @content;
+    }
+  } @else {
+    @media (min-width: breakpoint($min)) {
+      @content;
+    }
+  }
+}

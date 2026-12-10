@@ -1,0 +1,84 @@
+@use "sass:map";
+
+// Typography styles, from the Figma text styles in MDS.Foundation
+// ("Heading/6XL", "Text/XL/Regular", ...). Sizes come from the font-size
+// tokens, so every style follows the Mobile/Desktop switch. Fallbacks are
+// the Desktop values.
+//
+// In component SCSS:
+//   @use "../../styles/mixins/typography" as *;
+//   @include heading(m);        // Heading/M
+//   @include text(xs);          // Text/XS/Regular
+//   @include text(xs, bold);    // Text/XS/Bold
+//   @include text(xs, italic);  // Text/XS/Italic
+//
+// In apps, use the matching classes from styles/_typography.scss:
+//   .heading-m, .text-xs, .text-xs--bold, .text-xs--italic
+
+// Heading/<size>: font-size token, fallback, letter-spacing
+$heading-styles: (
+  "6xl": (size: "8xl", fallback: 88px, tracking: 0),
+  "5xl": (size: "7xl", fallback: 72px, tracking: 0),
+  "4xl": (size: "6xl", fallback: 64px, tracking: 0),
+  "3xl": (size: "5xl", fallback: 56px, tracking: 0),
+  "2xl": (size: "4xl", fallback: 48px, tracking: 0),
+  "xl": (size: "3xl", fallback: 40px, tracking: 0),
+  "l": (size: "2xl", fallback: 32px, tracking: 0),
+  "m": (size: "xl", fallback: 24px, tracking: 0),
+  "s": (size: "lg", fallback: 20px, tracking: 0),
+  // Figma letter spacing 10%
+  "xs": (size: "sm", fallback: 16px, tracking: 0.1em),
+  "2xs": (size: "xs", fallback: 14px, tracking: 0.1em),
+);
+
+// Text/<size>/<variant>: font-size token and fallback
+$text-styles: (
+  "xl": (size: "xl", fallback: 24px),
+  "l": (size: "lg", fallback: 20px),
+  "m": (size: "md", fallback: 18px),
+  "s": (size: "sm", fallback: 16px),
+  "xs": (size: "xs", fallback: 14px),
+  "2xs": (size: "2xs", fallback: 12px),
+);
+
+// Text variants (Figma Regular, Bold, Italic): weight and style
+$text-variants: (
+  regular: (weight: 400, style: normal),
+  bold: (weight: 700, style: normal),
+  italic: (weight: 400, style: italic),
+);
+
+@function -style($styles, $name, $family) {
+  $style: map.get($styles, "#{$name}");
+
+  @if $style == null {
+    @error "#{$family} style '#{$name}' not found. Use one of: #{map.keys($styles)}";
+  }
+
+  @return $style;
+}
+
+@mixin heading($name) {
+  $style: -style($heading-styles, $name, "Heading");
+
+  font-family: var(--font-family-heading, "Rubik", sans-serif);
+  font-size: var(--font-size-#{map.get($style, size)}, #{map.get($style, fallback)});
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: map.get($style, tracking);
+}
+
+@mixin text($name, $variant: regular) {
+  $style: -style($text-styles, $name, "Text");
+  $font: map.get($text-variants, $variant);
+
+  @if $font == null {
+    @error "Text variant '#{$variant}' not found. Use one of: #{map.keys($text-variants)}";
+  }
+
+  font-family: var(--font-family-body, "Inter", sans-serif);
+  font-size: var(--font-size-#{map.get($style, size)}, #{map.get($style, fallback)});
+  font-weight: map.get($font, weight);
+  font-style: map.get($font, style);
+  line-height: 1.5;
+}
