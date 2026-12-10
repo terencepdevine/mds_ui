@@ -1,51 +1,55 @@
 import { ButtonHTMLAttributes, ReactNode } from 'react';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
-export type ButtonSize = 'sm' | 'md' | 'lg';
+/** The Figma "Type" values: Primary, Secondary, Tertiary, Danger */
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'danger';
+export type ButtonSize = 'l' | 's';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
-   * Visual variant of the button
+   * Visual style (Figma "Type"). `danger` is for destructive actions such as
+   * Remove and Delete.
    * @default 'primary'
    */
   variant?: ButtonVariant;
 
   /**
-   * Size of the button
-   * @default 'md'
+   * Size (Figma "Size")
+   * @default 'l'
    */
   size?: ButtonSize;
 
   /**
-   * Button content
+   * Button label
    */
   children: ReactNode;
 
   /**
-   * Whether the button is in a loading state
-   * @default false
+   * Renders the button as a link to this address, through the app's
+   * LinkProvider. A disabled or loading link renders as a disabled button.
    */
-  isLoading?: boolean;
+  href?: string;
 
   /**
-   * Whether to show the leading icon
+   * Shows a spinner in place of the content and disables the button.
+   * The button keeps its width.
    * @default false
    */
-  showLeadingIcon?: boolean;
+  loading?: boolean;
 
   /**
-   * Leading icon component
+   * Stretches the button to its container's width
+   * @default false
+   */
+  fullWidth?: boolean;
+
+  /**
+   * Icon before the label, shown in a 20×20 slot. Icons that use
+   * `currentColor` take the label color.
    */
   leadingIcon?: ReactNode;
 
   /**
-   * Whether to show the trailing icon
-   * @default false
-   */
-  showTrailingIcon?: boolean;
-
-  /**
-   * Trailing icon component
+   * Icon after the label, shown in a 20×20 slot
    */
   trailingIcon?: ReactNode;
 

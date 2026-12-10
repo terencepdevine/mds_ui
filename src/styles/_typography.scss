@@ -1,0 +1,29 @@
+@use "sass:map";
+@use "./mixins/typography" as *;
+
+// Typography classes for apps, one per Figma text style:
+//   .heading-6xl ... .heading-2xs   (Heading/6XL ... Heading/2XS)
+//   .text-xl ... .text-2xs          (Text/XL/Regular ... Text/2XS/Regular)
+//   .text-xl--bold ... .text-2xs--bold      (Text/<size>/Bold)
+//   .text-xl--italic ... .text-2xs--italic  (Text/<size>/Italic)
+// Library components use the mixins instead.
+
+@each $name, $style in $heading-styles {
+  .heading-#{$name} {
+    @include heading($name);
+  }
+}
+
+@each $name, $style in $text-styles {
+  .text-#{$name} {
+    @include text($name);
+
+    &--bold {
+      font-weight: map.get(map.get($text-variants, bold), weight);
+    }
+
+    &--italic {
+      font-style: map.get(map.get($text-variants, italic), style);
+    }
+  }
+}

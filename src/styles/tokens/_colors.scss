@@ -1,12 +1,223 @@
-// Color tokens - To be populated from Figma design system
+// Color tokens, named after the Figma variables ("Blue/500" -> --blue-500).
+// Primitives come from the Figma collection's "Mode 1" export. Components
+// should use the semantic tokens below, not primitives directly.
 :root {
-  // TODO: Add remaining color variables from Figma
-  --content-primary: #161619;
-  --content-secondary: #27272a;
-  --border-secondary: #999999;
-  --content-link: #2b7fff;
-  --background-info-subtle: #bedbff;
-  --background-notice-subtle: #ffd6a7;
-  --background-negative-subtle: #ffc9c9;
-  --background-positive-subtle: #b9f8cf;
+  // Primitives
+  --black: #000000;
+  --white: #ffffff;
+
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bedbff;
+  --blue-300: #8ec5ff;
+  --blue-400: #51a2ff;
+  --blue-500: #2b7fff;
+  --blue-600: #155dfc;
+  --blue-700: #1447e6;
+  --blue-800: #193cb8;
+  --blue-900: #1c398e;
+  --blue-950: #162456;
+
+  --violet-50: #f5f3ff;
+  --violet-100: #ede9fe;
+  --violet-200: #ddd6ff;
+  --violet-300: #c4b4ff;
+  --violet-400: #a684ff;
+  --violet-500: #8e51ff;
+  --violet-600: #7f22fe;
+  --violet-700: #7008e7;
+  --violet-800: #5d0ec0;
+  --violet-900: #4d179a;
+  --violet-950: #2f0d68;
+
+  --purple-50: #faf5ff;
+  --purple-100: #f3e8ff;
+  --purple-200: #e9d4ff;
+  --purple-300: #dab2ff;
+  --purple-400: #c27aff;
+  --purple-500: #ad46ff;
+  --purple-600: #9810fa;
+  --purple-700: #8200db;
+  --purple-800: #6e11b0;
+  --purple-900: #59168b;
+  --purple-950: #2f0d68;
+
+  --red-50: #fef2f2;
+  --red-100: #ffe2e2;
+  --red-200: #ffc9c9;
+  --red-300: #ffa2a2;
+  --red-400: #ff6467;
+  --red-500: #fb2c36;
+  --red-600: #e7000b;
+  --red-700: #c10007;
+  --red-800: #9f0712;
+  --red-900: #82181a;
+  --red-950: #460809;
+
+  --pink-50: #fdf2f8;
+  --pink-100: #fce7f3;
+  --pink-200: #fccee8;
+  --pink-300: #fda5d5;
+  --pink-400: #fb64b6;
+  --pink-500: #f6339a;
+  --pink-600: #e60076;
+  --pink-700: #c6005c;
+  --pink-800: #a3004c;
+  --pink-900: #861043;
+  --pink-950: #861043;
+
+  --orange-50: #fff7ed;
+  --orange-100: #ffedd4;
+  --orange-200: #ffd6a7;
+  --orange-300: #ffb86a;
+  --orange-400: #ff8904;
+  --orange-500: #ff6900;
+  --orange-600: #f54900;
+  --orange-700: #ca3500;
+  --orange-800: #9f2d00;
+  --orange-900: #7e2a0c;
+  --orange-950: #441306;
+
+  --yellow-50: #fefce8;
+  --yellow-100: #fef9c2;
+  --yellow-200: #fff085;
+  --yellow-300: #ffdf20;
+  --yellow-400: #fdc700;
+  --yellow-500: #f0b100;
+  --yellow-600: #d08700;
+  --yellow-700: #a65f00;
+  --yellow-800: #894b00;
+  --yellow-900: #733e0a;
+  --yellow-950: #432004;
+
+  --green-50: #f0fdf4;
+  --green-100: #dcfce7;
+  --green-200: #b9f8cf;
+  --green-300: #7bf1a8;
+  --green-400: #05df72;
+  --green-500: #00c950;
+  --green-600: #00a63e;
+  --green-700: #008236;
+  --green-800: #016630;
+  --green-900: #0d542b;
+  --green-950: #032e15;
+
+  --teal-50: #f0fdfa;
+  --teal-100: #cbfbf1;
+  --teal-200: #96f7e4;
+  --teal-300: #46ecd5;
+  --teal-400: #00d5be;
+  --teal-500: #00bba7;
+  --teal-600: #009689;
+  --teal-700: #00786f;
+  --teal-800: #005f5a;
+  --teal-900: #0b4f4a;
+  --teal-950: #022f2e;
+
+  --sky-50: #f0f9ff;
+  --sky-100: #dff2fe;
+  --sky-200: #b8e6fe;
+  --sky-300: #74d4ff;
+  --sky-400: #00bcff;
+  --sky-500: #00a6f4;
+  --sky-600: #0084d1;
+  --sky-700: #0069a8;
+  --sky-800: #00598a;
+  --sky-900: #024a70;
+  --sky-950: #052f4a;
+
+  --zinc-50: #f2f2f2;
+  --zinc-100: #e6e6e6;
+  --zinc-150: #d9d9d9;
+  --zinc-200: #cccccc;
+  --zinc-250: #bfbfbf;
+  --zinc-300: #b3b3b3;
+  --zinc-350: #a6a6a6;
+  --zinc-400: #999999;
+  --zinc-450: #8c8c8c;
+  --zinc-500: #808080;
+  --zinc-550: #737373;
+  --zinc-600: #666666;
+  --zinc-650: #595959;
+  --zinc-700: #4d4d4d;
+  --zinc-750: #333338;
+  --zinc-775: #2d2d31;
+  --zinc-800: #27272a;
+  --zinc-825: #232326;
+  --zinc-850: #1f1f22;
+  --zinc-875: #1c1c1f;
+  --zinc-900: #161619;
+  --zinc-925: #121214;
+  --zinc-950: #09090b;
+  --zinc-975: #040506;
+
+  // Semantic tokens, Dark mode. Each aliases a primitive above, as in Figma.
+  // Background
+  --background-primary: var(--zinc-950);
+  --background-hover: var(--zinc-900);
+  --background-pressed: var(--zinc-850);
+  --background-secondary: var(--zinc-900);
+  --background-secondary-hover: var(--zinc-850);
+  --background-secondary-pressed: var(--zinc-800);
+  --background-selected: var(--blue-800);
+  --background-disabled: var(--zinc-700);
+  --background-inverse: var(--white);
+  --background-action: var(--blue-400);
+  --background-action-hover: var(--blue-300);
+  --background-action-pressed: var(--blue-200);
+  --background-info: var(--blue-400);
+  --background-info-subtle: var(--blue-700);
+  --background-notice: var(--orange-400);
+  --background-notice-subtle: var(--orange-700);
+  --background-negative: var(--red-400);
+  --background-negative-subtle: var(--red-700);
+  --background-positive: var(--green-400);
+  --background-positive-subtle: var(--green-700);
+
+  // Border
+  --border-primary: var(--zinc-800);
+  --border-secondary: var(--zinc-775);
+  --border-tertiary: var(--zinc-750);
+  --border-disabled: var(--zinc-500);
+  --border-action: var(--blue-400);
+  --border-inverse: var(--black);
+  --border-focus: var(--blue-400);
+  --border-info: var(--blue-400);
+  --border-notice: var(--orange-400);
+  --border-negative: var(--red-400);
+  --border-positive: var(--green-400);
+  --border-mono: var(--content-primary);
+  --border-glow-15: rgb(255 255 255 / 0.15);
+  --border-glow-5: rgb(255 255 255 / 0.05);
+
+  // Content
+  --content-primary: var(--white);
+  --content-secondary: var(--zinc-100);
+  --content-tertiary: var(--zinc-300);
+  --content-primary-inverse: var(--zinc-900);
+  --content-secondary-inverse: var(--zinc-800);
+  --content-tertiary-inverse: var(--zinc-600);
+  --content-disabled: var(--zinc-500);
+  --content-link: var(--blue-400);
+  --content-link-hover: var(--blue-300);
+  --content-link-pressed: var(--blue-200);
+  --content-notice: var(--orange-400);
+  --content-notice-bold: var(--orange-200);
+  --content-negative: var(--red-400);
+  --content-negative-bold: var(--red-200);
+  --content-positive: var(--green-400);
+  --content-positive-bold: var(--green-200);
+
+  // Overlay
+  --overlay-50: rgb(0 0 0 / 0.5);
+  --overlay-50-inverse: rgb(255 255 255 / 0.5);
+
+  // Surface (L0 is the page, higher levels sit on top)
+  --surface-l0: var(--zinc-950);
+  --surface-l1: var(--zinc-925);
+  --surface-l2: var(--zinc-900);
+  --surface-l3: var(--zinc-875);
+  --surface-l4: var(--zinc-850);
+  --surface-l5: var(--zinc-825);
+  --surface-l6: var(--zinc-800);
 }

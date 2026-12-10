@@ -1,0 +1,19 @@
+// IconDownload masks, one drawing per size
+// Figma: MDS.Components.Web — node 127:1113 ("icon / download")
+
+.icon--download {
+  &.icon--sm {
+    -webkit-mask-image: url("../../assets/icons/download-sm.svg");
+    mask-image: url("../../assets/icons/download-sm.svg");
+  }
+
+  &.icon--md {
+    -webkit-mask-image: url("../../assets/icons/download-md.svg");
+    mask-image: url("../../assets/icons/download-md.svg");
+  }
+
+  &.icon--lg {
+    -webkit-mask-image: url("../../assets/icons/download-lg.svg");
+    mask-image: url("../../assets/icons/download-lg.svg");
+  }
+}

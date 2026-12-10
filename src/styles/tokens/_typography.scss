@@ -1,6 +1,40 @@
-// Typography tokens - To be populated from Figma design system
+@use "../mixins/breakpoints" as *;
+
+// Typography tokens
 :root {
   // TODO: Add remaining typography variables from Figma
   --font-family-heading: "Rubik", sans-serif;
-  --font-family-body: "Nunito Sans", sans-serif;
+  --font-family-body: "Inter", sans-serif;
+
+  // Font sizes ("font-size/2xs" -> --font-size-2xs). Mobile mode by default,
+  // Desktop mode from the m breakpoint up.
+  --font-size-2xs: 10px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 32px;
+  --font-size-4xl: 40px;
+  --font-size-5xl: 48px;
+  --font-size-6xl: 58px;
+  --font-size-7xl: 64px;
+  --font-size-8xl: 72px;
+
+  @include bp(m) {
+    --font-size-2xs: 12px;
+    --font-size-xs: 14px;
+    --font-size-sm: 16px;
+    --font-size-md: 18px;
+    --font-size-lg: 20px;
+    --font-size-xl: 24px;
+    --font-size-2xl: 32px;
+    --font-size-3xl: 40px;
+    --font-size-4xl: 48px;
+    --font-size-5xl: 56px;
+    --font-size-6xl: 64px;
+    --font-size-7xl: 72px;
+    --font-size-8xl: 88px;
+  }
 }

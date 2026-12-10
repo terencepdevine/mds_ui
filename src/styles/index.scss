@@ -1,8 +1,9 @@
-// Design tokens
+// Design tokens and typography classes. No global reset: the app using the library owns its base styles.
 @import './tokens/colors';
 @import './tokens/spacing';
+@import './tokens/border';
 @import './tokens/typography';
 @import './tokens/shadows';
 
-// Base styles
-@import './reset';
+// Typography classes (.heading-*, .text-*)
+@import './typography';

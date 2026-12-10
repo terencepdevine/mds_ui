@@ -68,13 +68,28 @@ export default {
 - Download every asset into `src/assets/` (icons go in `src/assets/icons/<kebab-name>.svg`) and import it. Never leave temporary `figma.com/api/mcp/asset` URLs in code. Don't edit downloaded SVGs.
 - Replace the absolute positioning in generated code with flex or grid layout.
 
+## Icons
+
+Every icon is its own component built with `createIcon` from [src/components/Icon/Icon.tsx](src/components/Icon/Icon.tsx). Follow [IconDownload](src/components/IconDownload/IconDownload.tsx):
+
+- Download each Figma size (sm 16, md 20, lg 24; each size is its own drawing) to `src/assets/icons/<name>-<size>.svg`, unedited.
+- `IconName.tsx`: `export const IconName = createIcon("<name>", "IconName");` and import its SCSS.
+- `IconName.scss`: set each size's SVG as `-webkit-mask-image` and `mask-image` on `.icon--<name>.icon--<size>`.
+- Add a `.figma.ts` mapping `Size` (md is the default and maps to `undefined`), plus `index.ts` and the export in `src/components/index.ts`.
+- Icons are painted with `currentColor`, so they follow the text color. Pass `color` to override, never bake a color in. Pass `label` for meaningful icons; without it they're `aria-hidden`.
+
 ## Styling and tokens
 
 - BEM class names: `.block`, `.block__element`, `.block--modifier`. Nest them with `&` in SCSS.
 - Name tokens after the Figma variables, with `/` replaced by `-`. For example, `content/primary` becomes `--content-primary`. Define them in `src/styles/tokens/_*.scss`.
 - Always give `var()` a fallback that matches the Figma value: `var(--content-primary, #161619)`.
-- Don't define the Figma spacing tokens (`--spacing-*`) yet. Figma's `spacing/3` is 8px, but Button assumes `--spacing-3` is 12px. Until the token names are settled, write spacing as plain values with a comment, e.g. `8px; // Figma: spacing/3`.
-- Note each Figma text style above its SCSS block (e.g. `// Heading/M`). The library does not load fonts (Rubik, Nunito Sans); the app using it must.
+- Spacing uses `--spacing-1` to `--spacing-20` (`spacing/3` is 8px), defined in `_spacing.scss`. Map by pixel value, since older Figma components can reference outdated spacing names: `var(--spacing-3, 8px)`.
+- Radius uses `--radius-xs` to `--radius-xl`, `--radius-pill` and `--radius-round`. Border and outline widths use `--border-width-xs` to `--border-width-xl` (Figma `Width/*`). Both are in `_border.scss`.
+- Breakpoints are SCSS values in `src/styles/tokens/_breakpoints.scss` (s, m, l, xl, xxl), since `var()` doesn't work in `@media`. Write media queries with the mixin: `@use "../../styles/mixins/breakpoints" as *;` then `@include bp(m) { ... }`.
+- Font sizes (`--font-size-2xs` to `--font-size-8xl`) use the Figma Mobile values by default and the Desktop values from `bp(m)` up.
+- Text styles come from the Figma styles in MDS.Foundation (Heading/6XL to Heading/2XS, Text/XL to Text/2XS in Regular, Bold and Italic). In component SCSS, `@use "../../styles/mixins/typography" as *;` and `@include heading(m);`, `@include text(xs, bold);` or `@include text(xs, italic);`, never hand-written font declarations. Keep the Figma style name as a comment above the block (e.g. `// Heading/M`). Apps use the matching classes: `.heading-m`, `.text-xs`, `.text-xs--bold`, `.text-xs--italic`.
+- The styles are defined once, in the maps in [src/styles/mixins/_typography.scss](src/styles/mixins/_typography.scss). Sizes use the font-size tokens, so they follow the Mobile/Desktop switch.
+- The library does not load fonts (Rubik for headings, Inter for body text); the app using it must.
 
 ## Git
 

@@ -4,18 +4,35 @@
 
 import figma from "figma"
 
-const showLeadingIcon = figma.selectedInstance.getBoolean("Show Leading Icon")
-const showTrailingIcon = figma.selectedInstance.getBoolean("Show Trailing Icon")
-const children = figma.selectedInstance.getString("Label")
+const variant = figma.selectedInstance.getEnum("Type", {
+  Primary: undefined,
+  Secondary: "secondary",
+  Tertiary: "tertiary",
+  Danger: "danger",
+})
+const size = figma.selectedInstance.getEnum("Size", {
+  L: undefined,
+  S: "s",
+})
+const loading = figma.selectedInstance.getEnum("Loading", {
+  True: true,
+  False: undefined,
+})
+const label = figma.selectedInstance.getString("Label")
 
+// The leading and trailing icons aren't mapped yet: the Icon components
+// don't exist in code. Map "Leading Icon" / "Trailing Icon" once they do.
 export default {
   id: "Button",
   imports: ['import { Button } from "./Button"'],
   example: figma.code`<Button${figma.helpers.react.renderProp(
-    "showLeadingIcon",
-    showLeadingIcon,
-  )}${figma.helpers.react.renderProp("showTrailingIcon", showTrailingIcon)}>
-      ${figma.helpers.react.renderChildren(children)}
+    "variant",
+    variant,
+  )}${figma.helpers.react.renderProp("size", size)}${figma.helpers.react.renderProp(
+    "loading",
+    loading,
+  )}>
+      ${figma.helpers.react.renderChildren(label)}
     </Button>`,
   metadata: { nestable: true },
 }

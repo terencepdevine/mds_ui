@@ -1,0 +1,195 @@
+@use "../../styles/mixins/typography" as *;
+
+// AppHeader component styles
+// Uses BEM methodology and CSS custom properties
+// Figma: MDS.Components.Web — node 121:207 ("AppHeader")
+
+.app-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 80px;
+  height: 100%;
+  padding: var(--spacing-3, 8px);
+  background-color: var(--surface-l0, #09090b);
+
+  &__primary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4, 12px);
+    width: 100%;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3, 8px);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.app-header-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-3, 8px);
+  padding: var(--spacing-2, 4px) 0;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+    outline-offset: 2px;
+  }
+
+  // Sized in CSS so an app's global img rules can't stretch it
+  &__icon {
+    display: block;
+    flex-shrink: 0;
+    width: 27px;
+    height: 32px;
+  }
+
+  // Heading/2XS
+  &__text {
+    @include heading(2xs);
+    color: var(--content-primary, #ffffff);
+  }
+}
+
+.app-header-item {
+  &__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2, 4px);
+    box-sizing: border-box;
+    width: 100%;
+    height: 64px;
+    padding: var(--spacing-3, 8px) var(--spacing-2, 4px);
+    border-radius: var(--radius-s, 4px);
+    color: var(--content-secondary, #e6e6e6);
+    text-decoration: none;
+
+    &:hover,
+    &--active {
+      background-color: var(--surface-l1, #121214);
+    }
+
+    &--active {
+      color: var(--content-primary, #ffffff);
+    }
+
+    &:focus-visible {
+      outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+      outline-offset: -2px;
+    }
+  }
+
+  &__icon {
+    display: block;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  // Text/2XS/Bold
+  &__label {
+    @include text(2xs, bold);
+    white-space: nowrap;
+  }
+}
+
+.app-header-user {
+  &__wrapper {
+    position: relative;
+  }
+
+  &__trigger {
+    display: block;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-s, 4px);
+    background: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+      outline-offset: 2px;
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-s, 4px);
+  }
+
+  // Opens beside the rail: the thumbnail's right edge is 8px inside it
+  &__menu {
+    position: absolute;
+    bottom: 0;
+    left: calc(100% + var(--spacing-3, 8px));
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2, 4px);
+    box-sizing: border-box;
+    width: 239px;
+    margin: 0;
+    padding: var(--spacing-3, 8px);
+    list-style: none;
+    border-top: var(--border-width-xs, 1px) solid var(--border-secondary, #2d2d31);
+    background-color: var(--surface-l2, #161619);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+.app-header-menu-item {
+  // body/xs/base
+  &__action {
+    @include text(xs);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3, 8px);
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--spacing-3, 8px);
+    border: none;
+    border-radius: var(--radius-s, 4px);
+    background-color: var(--surface-l2, #161619);
+    color: var(--content-secondary, #e6e6e6);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+
+    // Hover isn't in the Figma design; one surface level up
+    &:hover {
+      background-color: var(--surface-l3, #1c1c1f);
+    }
+
+    &:focus-visible {
+      outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+      outline-offset: -2px;
+    }
+  }
+
+  &__icon {
+    display: block;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+  }
+}
