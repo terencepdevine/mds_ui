@@ -2,65 +2,207 @@
 
 // Accordion component styles
 // Uses BEM methodology and CSS custom properties
-// Figma: MDS.Components.Web — node 94:462
+// Figma: MDS.Components.Web — node 137:1485 ("Dropdown", Status=Closed/Open)
+// Transitions from the Figma prototype: open/close is Smart Animate (Ease
+// Out, 120ms), title hover is Dissolve (Linear, 120ms), item hover is
+// Dissolve (Ease Out, 120ms).
 
 .accordion {
   display: flex;
   flex-direction: column;
   width: 100%;
-}
-
-.accordion-item {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-3, 8px);
-  padding-block: var(--spacing-3, 8px);
-  border-bottom: var(--border-width-xs, 1px) solid var(--border-secondary, #2d2d31);
+  background-color: var(--surface-l1, #121214);
 
   &__trigger {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--spacing-3, 8px);
+    box-sizing: border-box;
     width: 100%;
-    padding: 0;
+    margin: 0;
+    padding: var(--spacing-5, 16px);
     border: none;
+    border-bottom: var(--border-width-xs, 1px) solid var(--border-primary, #27272a);
     background: none;
-    cursor: pointer;
     text-align: left;
-    color: var(--content-primary, #ffffff);
+    cursor: pointer;
 
     &:focus-visible {
-      outline: var(--border-width-m, 2px) solid var(--content-primary, #ffffff);
-      outline-offset: 2px;
+      outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+      outline-offset: -2px;
     }
   }
 
-  // Heading/M
-  &__headline {
-    @include heading(m);
+  // Sized in CSS so an app's global img/svg rules can't stretch the icon
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--content-link, #51a2ff);
+    transition: color var(--duration-fast, 120ms) var(--ease-linear, linear);
+
+    > img,
+    > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__headings {
+    display: flex;
     flex: 1 0 0;
+    flex-direction: column;
     min-width: 0;
-    overflow-wrap: break-word;
+  }
+
+  // Text/2XS/Italic
+  &__subheading {
+    @include text(2xs, italic);
+    color: var(--content-secondary, #e6e6e6);
+    transition: color var(--duration-fast, 120ms) var(--ease-linear, linear);
+  }
+
+  // Heading/S
+  &__heading {
+    @include heading(s);
+    color: var(--content-primary, #ffffff);
+    transition: color var(--duration-fast, 120ms) var(--ease-linear, linear);
+  }
+
+  // Masked SVG painted with currentColor, so it can change color on hover.
+  // Points down when closed, up when open.
+  &__chevron {
+    display: block;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--content-primary, #ffffff);
+    background-color: currentColor;
+    -webkit-mask: url("../../assets/icons/chevron-up.svg") center / contain no-repeat;
+    mask: url("../../assets/icons/chevron-up.svg") center / contain no-repeat;
+    transform: rotate(180deg);
+    transition:
+      color var(--duration-fast, 120ms) var(--ease-linear, linear),
+      transform var(--duration-fast, 120ms) var(--ease-out, ease-out);
+  }
+
+  &--open &__chevron {
+    transform: none;
+  }
+
+  // Hover: Figma "Hover" (closed) and "Active Hover" (open)
+  &__trigger:hover {
+    .accordion__icon,
+    .accordion__heading,
+    .accordion__chevron {
+      color: var(--content-link-hover, #8ec5ff);
+    }
+  }
+
+  &:not(&--open) &__trigger:hover &__subheading {
+    color: var(--content-primary, #ffffff);
+  }
+
+  // Grows from 0 to its content's height. Closed content is also hidden
+  // (after the transition) so it's out of the tab order and accessibility tree.
+  &__content {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--duration-fast, 120ms) var(--ease-out, ease-out),
+      visibility 0s linear var(--duration-fast, 120ms);
+  }
+
+  &--open &__content {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows var(--duration-fast, 120ms) var(--ease-out, ease-out),
+      visibility 0s;
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2, 4px);
+    min-height: 0;
+    overflow: hidden;
+    padding: var(--spacing-3, 8px);
+    border-bottom: var(--border-width-xs, 1px) solid var(--border-primary, #27272a);
+    background-color: var(--surface-l2, #161619);
+    transition:
+      padding var(--duration-fast, 120ms) var(--ease-out, ease-out),
+      border-bottom-width var(--duration-fast, 120ms) var(--ease-out, ease-out);
+  }
+
+  // Padding and border collapse with the height, or 17px would stay visible
+  &:not(&--open) &__panel {
+    padding-block: 0;
+    border-bottom-width: 0;
+  }
+}
+
+// Text/XS/Regular
+.accordion-item {
+  @include text(xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3, 8px);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 37px;
+  padding: var(--spacing-2, 4px) var(--spacing-3, 8px);
+  border-radius: var(--radius-s, 4px);
+  background-color: var(--surface-l1, #121214);
+  color: var(--content-primary, #ffffff);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast, 120ms) var(--ease-out, ease-out),
+    color var(--duration-fast, 120ms) var(--ease-out, ease-out);
+
+  // Figma "Hover"
+  &:hover {
+    background-color: var(--surface-l0, #09090b);
+    color: var(--content-link-hover, #8ec5ff);
+  }
+
+  &:focus-visible {
+    outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+    outline-offset: -2px;
   }
 
   &__icon {
-    display: block;
+    display: flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
     width: 24px;
-    height: 24px;
-    transition: transform 0.2s ease;
+    height: 20px;
+    color: var(--content-link, #51a2ff);
+    transition: color var(--duration-fast, 120ms) var(--ease-out, ease-out);
+
+    > img,
+    > svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
   }
 
-  &--open &__icon {
-    transform: rotate(180deg);
+  &:hover &__icon {
+    color: var(--content-link-hover, #8ec5ff);
   }
 
-  // Text/M/Regular
-  &__content {
-    @include text(m);
-    width: 100%;
-    overflow-wrap: break-word;
-    color: var(--content-secondary, #e6e6e6);
-    font-variation-settings: "YTLC" 500, "wdth" 100;
+  &__label {
+    flex: 1 0 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

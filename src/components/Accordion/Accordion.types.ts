@@ -1,21 +1,25 @@
-import { HTMLAttributes, ReactNode } from 'react';
+import { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 
-export interface AccordionProps extends HTMLAttributes<HTMLDivElement> {
-  /**
-   * AccordionItem elements
-   */
-  children: ReactNode;
-}
-
-export interface AccordionItemProps
+export interface AccordionProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /**
-   * Headline shown in the trigger
+   * Heading in the trigger
    */
-  headline: ReactNode;
+  heading: ReactNode;
 
   /**
-   * Content revealed when the item is open
+   * Small italic line above the heading
+   */
+  subheading?: ReactNode;
+
+  /**
+   * Icon before the headings, shown in a 24×24 slot in the link color.
+   * Icons that use `currentColor` take that color.
+   */
+  icon?: ReactNode;
+
+  /**
+   * Content shown when open, usually AccordionItem elements
    */
   children: ReactNode;
 
@@ -34,6 +38,29 @@ export interface AccordionItemProps
    * Called when the trigger toggles the open state
    */
   onOpenChange?: (open: boolean) => void;
+
+  /**
+   * Additional CSS classes
+   */
+  className?: string;
+}
+
+export interface AccordionItemProps
+  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children'> {
+  /**
+   * Link destination, rendered through the app's LinkProvider
+   */
+  href: string;
+
+  /**
+   * Icon before the label, in the link color
+   */
+  icon?: ReactNode;
+
+  /**
+   * Item label
+   */
+  children: ReactNode;
 
   /**
    * Additional CSS classes

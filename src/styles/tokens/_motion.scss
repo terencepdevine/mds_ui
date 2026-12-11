@@ -1,0 +1,13 @@
+// Motion tokens, from the Figma prototype transitions (120ms, Ease Out for
+// Smart Animate, Linear or Ease Out for Dissolve). Components animate with
+// CSS transitions using these.
+:root {
+  --duration-fast: 120ms;
+  --ease-out: ease-out;
+  --ease-linear: linear;
+
+  // Respect the user's reduced-motion setting everywhere at once
+  @media (prefers-reduced-motion: reduce) {
+    --duration-fast: 0ms;
+  }
+}

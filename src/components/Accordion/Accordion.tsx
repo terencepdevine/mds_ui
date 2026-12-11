@@ -1,23 +1,15 @@
 import React, { useId, useState } from "react";
 import { cn } from "../../utils/cn";
-import arrowDownIcon from "../../assets/icons/arrow-down.svg";
+import { useLinkComponent } from "../../utils/link";
 import type { AccordionItemProps, AccordionProps } from "./Accordion.types";
 import "./Accordion.scss";
 
 export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
-  ({ children, className, ...props }, ref) => (
-    <div ref={ref} className={cn("accordion", className)} {...props}>
-      {children}
-    </div>
-  ),
-);
-
-Accordion.displayName = "Accordion";
-
-export const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
   (
     {
-      headline,
+      heading,
+      subheading,
+      icon,
       children,
       open: openProp,
       defaultOpen = false,
@@ -44,37 +36,56 @@ export const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps
     return (
       <div
         ref={ref}
-        className={cn("accordion-item", open && "accordion-item--open", className)}
+        className={cn("accordion", open && "accordion--open", className)}
         {...props}
       >
         <button
           type="button"
           id={triggerId}
-          className="accordion-item__trigger"
+          className="accordion__trigger"
           aria-expanded={open}
           aria-controls={contentId}
           onClick={toggle}
         >
-          <span className="accordion-item__headline">{headline}</span>
-          <img
-            className="accordion-item__icon"
-            src={arrowDownIcon}
-            width={24}
-            height={24}
-            alt=""
-            aria-hidden="true"
-          />
+          {icon && <span className="accordion__icon">{icon}</span>}
+          <span className="accordion__headings">
+            {subheading && <span className="accordion__subheading">{subheading}</span>}
+            <span className="accordion__heading">{heading}</span>
+          </span>
+          {/* Masked so it follows the trigger's color on hover */}
+          <span className="accordion__chevron" aria-hidden="true" />
         </button>
+        {/* Stays mounted so opening and closing can animate; CSS hides it
+            from keyboard and screen readers while closed */}
         <div
           id={contentId}
           role="region"
           aria-labelledby={triggerId}
-          className="accordion-item__content"
-          hidden={!open}
+          className="accordion__content"
         >
-          {children}
+          <div className="accordion__panel">{children}</div>
         </div>
       </div>
+    );
+  },
+);
+
+Accordion.displayName = "Accordion";
+
+export const AccordionItem = React.forwardRef<HTMLAnchorElement, AccordionItemProps>(
+  ({ href, icon, children, className, ...props }, ref) => {
+    const Link = useLinkComponent();
+
+    return (
+      <Link
+        ref={ref}
+        href={href}
+        className={cn("accordion-item", className)}
+        {...props}
+      >
+        {icon && <span className="accordion-item__icon">{icon}</span>}
+        <span className="accordion-item__label">{children}</span>
+      </Link>
     );
   },
 );

@@ -89,6 +89,7 @@ Every icon is its own component built with `createIcon` from [src/components/Ico
 - Font sizes (`--font-size-2xs` to `--font-size-8xl`) use the Figma Mobile values by default and the Desktop values from `bp(m)` up.
 - Text styles come from the Figma styles in MDS.Foundation (Heading/6XL to Heading/2XS, Text/XL to Text/2XS in Regular, Bold and Italic). In component SCSS, `@use "../../styles/mixins/typography" as *;` and `@include heading(m);`, `@include text(xs, bold);` or `@include text(xs, italic);`, never hand-written font declarations. Keep the Figma style name as a comment above the block (e.g. `// Heading/M`). Apps use the matching classes: `.heading-m`, `.text-xs`, `.text-xs--bold`, `.text-xs--italic`.
 - The styles are defined once, in the maps in [src/styles/mixins/_typography.scss](src/styles/mixins/_typography.scss). Sizes use the font-size tokens, so they follow the Mobile/Desktop switch.
+- Animate with CSS transitions, not an animation library. Match the Figma prototype (check `get_interaction_context`) and use the motion tokens in `_motion.scss`: `var(--duration-fast)` (120ms) with `var(--ease-out)` or `var(--ease-linear)`. They drop to 0 for users who prefer reduced motion. Animate open/close height with `grid-template-rows: 0fr` to `1fr`, keeping the content mounted (see Accordion).
 - The library does not load fonts (Rubik for headings, Inter for body text); the app using it must.
 
 ## Git
