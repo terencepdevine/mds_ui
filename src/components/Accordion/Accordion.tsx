@@ -1,6 +1,7 @@
-import React, { useId, useState } from "react";
+import React, { useId } from "react";
 import { cn } from "../../utils/cn";
-import { useLinkComponent } from "../../utils/link";
+import { useLinkComponent } from "../../utils/linkContext";
+import { useDisclosure } from "../../utils/useDisclosure";
 import type { AccordionItemProps, AccordionProps } from "./Accordion.types";
 import "./Accordion.scss";
 
@@ -19,19 +20,13 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
     },
     ref,
   ) => {
-    const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-    const isControlled = openProp !== undefined;
-    const open = isControlled ? openProp : uncontrolledOpen;
+    const { isOpen: open, setOpen } = useDisclosure(openProp, defaultOpen, onOpenChange);
 
     const id = useId();
     const triggerId = `${id}-trigger`;
     const contentId = `${id}-content`;
 
-    const toggle = () => {
-      const next = !open;
-      if (!isControlled) setUncontrolledOpen(next);
-      onOpenChange?.(next);
-    };
+    const toggle = () => setOpen(!open);
 
     return (
       <div

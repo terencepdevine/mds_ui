@@ -1,148 +1,63 @@
 # @mds/ui
 
-React component library for the Mod Design System (MDS).
-
-## Features
-
-- 🎨 **Design System First** - Built from Figma design tokens
-- 🎯 **TypeScript** - Fully typed components and APIs
-- 💅 **SCSS + CSS Variables** - Themeable with CSS custom properties
-- 🏗️ **BEM Methodology** - Consistent, scalable styling architecture
-- 📦 **Tree Shakeable** - Import only what you need
-- ⚡ **Vite Powered** - Fast builds and development
-
-## Installation
-
-```bash
-npm install @mds/ui
-```
+React component library for the Mod Design System (MDS), built from the Figma files **MDS.Foundation** (tokens and type styles) and **MDS.Components.Web** (components).
 
 ## Usage
 
-### Basic Import
-
 ```tsx
-import { Button } from '@mds/ui';
-import '@mds/ui/styles';
+import { Button, LinkProvider } from "@mds/ui";
+import "@mds/ui/styles";
 
-function App() {
-  return (
-    <Button variant="primary" size="md">
-      Click me
-    </Button>
-  );
-}
+<LinkProvider component={RouterLink}>
+  <App />
+</LinkProvider>;
+
+<Button variant="secondary" size="s">Save</Button>;
 ```
 
-### Theming
-
-The library uses CSS custom properties for theming. Override them in your global styles:
-
-```css
-:root {
-  --color-primary: #0ea5e9;
-  --color-secondary: #a855f7;
-  --spacing-1: 4px;
-  --spacing-2: 8px;
-  --font-size-base: 16px;
-  /* ... more tokens ... */
-}
-```
+- **Styles:** import `@mds/ui/styles` once, before the app's own styles. It holds the tokens, typography classes and component styles. There is no global reset; the app owns its base styles.
+- **Fonts:** the library doesn't load fonts. Load **Rubik** (headings) and **Inter** (body text) in the app.
+- **Links:** components that render links (Button with `href`, AppHeader, Accordion, Breadcrumbs, SidebarNav) use the component given to `LinkProvider`, so they navigate with the app's router. Without a provider they render a plain `<a>`.
 
 ## Components
 
-### Button
+| Component | Figma |
+| --- | --- |
+| `Accordion`, `AccordionItem` | Dropdown |
+| `Alert` | Alert |
+| `AppHeader` (+ `Logo`, `Item`, `User`, `MenuItem`) | AppHeader |
+| `Breadcrumbs` | Pagination / List |
+| `Button` (`primary`, `secondary`, `tertiary`, `danger`; sizes `l`, `s`) | Button |
+| `IconDownload` (built with `createIcon`) | icon / download |
+| `Search` | Search |
+| `SidebarNav` (+ `Section`, `Item`, `SubItem`) | Sidebar Navigation |
+| `SystemHeader` | System / Header |
 
-A flexible button component with multiple variants and sizes.
+## Tokens and typography
 
-```tsx
-<Button variant="primary" size="md" onClick={handleClick}>
-  Primary Button
-</Button>
+All tokens are CSS custom properties named after the Figma variables (`content/primary` becomes `--content-primary`), defined in `src/styles/tokens/`:
 
-<Button variant="secondary" size="lg" isLoading>
-  Loading...
-</Button>
+- **Colors:** primitives (`--zinc-900`, `--blue-500`, ...) and Dark mode semantic tokens (`--content-*`, `--background-*`, `--border-*`, `--surface-l0` to `--surface-l6`).
+- **Spacing:** `--spacing-1` (2px) to `--spacing-20` (120px).
+- **Border:** `--radius-*` and `--border-width-*`.
+- **Font sizes:** `--font-size-2xs` to `--font-size-8xl`, Mobile values by default and Desktop values from 768px.
+- **Motion:** `--duration-fast` (120ms), `--duration-normal` (150ms), `--ease-out`, `--ease-linear`. Durations drop to 0 for reduced motion.
+- **Breakpoints:** SCSS only (`s`, `m`, `l`, `xl`, `xxl`), used through the `bp()` mixin, since `var()` doesn't work in media queries.
 
-<Button variant="ghost" size="sm" disabled>
-  Disabled
-</Button>
-```
-
-**Props:**
-- `variant` - `'primary' | 'secondary' | 'ghost' | 'danger'` (default: `'primary'`)
-- `size` - `'sm' | 'md' | 'lg'` (default: `'md'`)
-- `isLoading` - `boolean` (default: `false`)
-- `className` - `string` - Additional CSS classes
-- All standard button HTML attributes
+Text styles: apps use the classes `.heading-6xl` to `.heading-2xs` and `.text-xl` to `.text-2xs` (with `--bold` and `--italic` modifiers). Components use the `heading()` and `text()` mixins in `src/styles/mixins/_typography.scss`.
 
 ## Development
 
-### Setup
-
 ```bash
 npm install
-```
-
-### Build
-
-```bash
-npm run build
-```
-
-### Type Check
-
-```bash
+npm run build      # tsc, then the Vite library build into dist/
+npm run watch      # rebuild on change, for linked apps
 npm run typecheck
-```
-
-### Lint
-
-```bash
 npm run lint
+npx figma connect parse   # check the Code Connect files
 ```
 
-## Design Tokens
-
-This library is designed to be populated with design tokens from your Figma design system. Update the following files with your design tokens:
-
-- `src/styles/tokens/_colors.scss` - Color palette
-- `src/styles/tokens/_spacing.scss` - Spacing scale
-- `src/styles/tokens/_typography.scss` - Font sizes, weights, families
-- `src/styles/tokens/_shadows.scss` - Shadow definitions
-
-## Architecture
-
-Inspired by [shadcn/ui](https://ui.shadcn.com), this library follows these principles:
-
-- **Owned Components** - Published as an npm package, but designed for easy customization
-- **Unstyled Primitives** - Minimal structural styling, maximum flexibility
-- **Design System Integration** - Built to reflect your Figma variables
-- **Type Safety** - Full TypeScript support throughout
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── Button/
-│   │   ├── Button.tsx         # Component implementation
-│   │   ├── Button.scss        # Component styles (BEM)
-│   │   ├── Button.types.ts    # TypeScript types
-│   │   └── index.ts           # Public exports
-│   └── index.ts
-├── styles/
-│   ├── tokens/                # Design tokens
-│   │   ├── _colors.scss
-│   │   ├── _spacing.scss
-│   │   ├── _typography.scss
-│   │   └── _shadows.scss
-│   └── index.scss             # Main styles entry
-├── utils/
-│   ├── cn.ts                  # Classname utility
-│   └── index.ts
-└── index.ts                   # Library entry point
-```
+Conventions for components, tokens, icons, Code Connect and git are in [CLAUDE.md](CLAUDE.md).
 
 ## License
 

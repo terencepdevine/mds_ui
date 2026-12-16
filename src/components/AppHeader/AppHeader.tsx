@@ -5,10 +5,10 @@ import React, {
   useEffect,
   useId,
   useRef,
-  useState,
 } from "react";
 import { cn } from "../../utils/cn";
-import { useLinkComponent } from "../../utils/link";
+import { useLinkComponent } from "../../utils/linkContext";
+import { useDisclosure } from "../../utils/useDisclosure";
 import mod20Icon from "../../assets/icons/mod20.svg";
 import type {
   AppHeaderItemProps,
@@ -113,21 +113,11 @@ export const AppHeaderUser = React.forwardRef<HTMLLIElement, AppHeaderUserProps>
     },
     ref,
   ) => {
-    const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-    const isControlled = openProp !== undefined;
-    const open = isControlled ? openProp : uncontrolledOpen;
+    const { isOpen: open, setOpen } = useDisclosure(openProp, defaultOpen, onOpenChange);
 
     const menuId = useId();
     const wrapperRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
-
-    const setOpen = useCallback(
-      (next: boolean) => {
-        if (!isControlled) setUncontrolledOpen(next);
-        onOpenChange?.(next);
-      },
-      [isControlled, onOpenChange],
-    );
 
     const close = useCallback(() => setOpen(false), [setOpen]);
 

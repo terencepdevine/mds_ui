@@ -1,6 +1,6 @@
 import React from "react";
 import { cn } from "../../utils/cn";
-import { useLinkComponent } from "../../utils/link";
+import { useLinkComponent } from "../../utils/linkContext";
 import spinnerPrimaryL from "../../assets/icons/spinner-primary-l.svg";
 import spinnerPrimaryS from "../../assets/icons/spinner-primary-s.svg";
 import spinnerTertiaryL from "../../assets/icons/spinner-tertiary-l.svg";

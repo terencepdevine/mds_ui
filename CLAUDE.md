@@ -1,6 +1,6 @@
 # MDS UI
 
-React component library for the Mod Design System (MDS). The design source is the Figma file **MDS.Components.Web** (file key `feMlcOYj2Tp2NX7c477S6V`).
+React component library for the Mod Design System (MDS). The design sources are the Figma files **MDS.Components.Web** (components, file key `feMlcOYj2Tp2NX7c477S6V`) and **MDS.Foundation** (tokens and type styles, file key `YfLjpLJraxGAx2cLjUCpmh`).
 
 Stack: React 18, TypeScript, SCSS (BEM), Vite library mode, `clsx` via `cn()` in [src/utils/cn.ts](src/utils/cn.ts).
 
@@ -8,6 +8,7 @@ Stack: React 18, TypeScript, SCSS (BEM), Vite library mode, `clsx` via `cn()` in
 
 - `npm run build` runs `tsc` and then `vite build`. Run it after every change; it must pass.
 - `npm run typecheck` runs `tsc --noEmit`.
+- `npm run lint` runs ESLint with no warnings allowed; it must pass. Files that export components shouldn't also export hooks or constants (React Fast Refresh).
 - `npx figma connect parse` checks the Code Connect files.
 - `npx figma connect publish` publishes the mappings to Figma. Run it only when asked.
 
@@ -29,7 +30,8 @@ Each component has its own folder in `src/components/<Name>/`:
 - Merge `className` with `cn()`.
 - Use named exports only, no default exports (except in `.figma.ts` files).
 - Make components interactive and accessible: native `<button>` triggers, `aria-*` attributes, `:focus-visible` styles.
-- Stateful components support both controlled use (`open` plus `onOpenChange`) and uncontrolled use (`defaultOpen`).
+- Stateful components support both controlled use (`open` plus `onOpenChange`) and uncontrolled use (`defaultOpen`), using `useDisclosure` from [src/utils/useDisclosure.ts](src/utils/useDisclosure.ts).
+- Components that render links take `href` and render through `useLinkComponent()` from [src/utils/linkContext.ts](src/utils/linkContext.ts), so they use the app's router via `LinkProvider`.
 
 ## Code Connect (`<Name>.figma.ts`)
 

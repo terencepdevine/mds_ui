@@ -6,4 +6,5 @@ export * from './Button';
 export * from './Icon';
 export * from './IconDownload';
 export * from './Search';
+export * from './SidebarNav';
 export * from './SystemHeader';

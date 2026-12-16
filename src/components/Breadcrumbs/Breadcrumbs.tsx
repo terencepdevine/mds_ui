@@ -1,6 +1,6 @@
 import React from "react";
 import { cn } from "../../utils/cn";
-import { useLinkComponent } from "../../utils/link";
+import { useLinkComponent } from "../../utils/linkContext";
 import type { BreadcrumbsProps } from "./Breadcrumbs.types";
 import "./Breadcrumbs.scss";
 
