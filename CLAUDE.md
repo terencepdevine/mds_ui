@@ -1,6 +1,6 @@
 # MDS UI
 
-React component library for the Mod Design System (MDS). The design source is the Figma file **MDS.Components.Web** (file key `feMlcOYj2Tp2NX7c477S6V`).
+React component library for the Mod Design System (MDS). The design sources are the Figma files **MDS.Components.Web** (components, file key `feMlcOYj2Tp2NX7c477S6V`) and **MDS.Foundation** (tokens and type styles, file key `YfLjpLJraxGAx2cLjUCpmh`).
 
 Stack: React 18, TypeScript, SCSS (BEM), Vite library mode, `clsx` via `cn()` in [src/utils/cn.ts](src/utils/cn.ts).
 
@@ -8,6 +8,7 @@ Stack: React 18, TypeScript, SCSS (BEM), Vite library mode, `clsx` via `cn()` in
 
 - `npm run build` runs `tsc` and then `vite build`. Run it after every change; it must pass.
 - `npm run typecheck` runs `tsc --noEmit`.
+- `npm run lint` runs ESLint with no warnings allowed; it must pass. Files that export components shouldn't also export hooks or constants (React Fast Refresh).
 - `npx figma connect parse` checks the Code Connect files.
 - `npx figma connect publish` publishes the mappings to Figma. Run it only when asked.
 
@@ -29,7 +30,8 @@ Each component has its own folder in `src/components/<Name>/`:
 - Merge `className` with `cn()`.
 - Use named exports only, no default exports (except in `.figma.ts` files).
 - Make components interactive and accessible: native `<button>` triggers, `aria-*` attributes, `:focus-visible` styles.
-- Stateful components support both controlled use (`open` plus `onOpenChange`) and uncontrolled use (`defaultOpen`).
+- Stateful components support both controlled use (`open` plus `onOpenChange`) and uncontrolled use (`defaultOpen`), using `useDisclosure` from [src/utils/useDisclosure.ts](src/utils/useDisclosure.ts).
+- Components that render links take `href` and render through `useLinkComponent()` from [src/utils/linkContext.ts](src/utils/linkContext.ts), so they use the app's router via `LinkProvider`.
 
 ## Code Connect (`<Name>.figma.ts`)
 
@@ -89,6 +91,7 @@ Every icon is its own component built with `createIcon` from [src/components/Ico
 - Font sizes (`--font-size-2xs` to `--font-size-8xl`) use the Figma Mobile values by default and the Desktop values from `bp(m)` up.
 - Text styles come from the Figma styles in MDS.Foundation (Heading/6XL to Heading/2XS, Text/XL to Text/2XS in Regular, Bold and Italic). In component SCSS, `@use "../../styles/mixins/typography" as *;` and `@include heading(m);`, `@include text(xs, bold);` or `@include text(xs, italic);`, never hand-written font declarations. Keep the Figma style name as a comment above the block (e.g. `// Heading/M`). Apps use the matching classes: `.heading-m`, `.text-xs`, `.text-xs--bold`, `.text-xs--italic`.
 - The styles are defined once, in the maps in [src/styles/mixins/_typography.scss](src/styles/mixins/_typography.scss). Sizes use the font-size tokens, so they follow the Mobile/Desktop switch.
+- Animate with CSS transitions, not an animation library. Match the Figma prototype (check `get_interaction_context`) and use the motion tokens in `_motion.scss`: `var(--duration-fast)` (120ms) with `var(--ease-out)` or `var(--ease-linear)`. They drop to 0 for users who prefer reduced motion. Animate open/close height with `grid-template-rows: 0fr` to `1fr`, keeping the content mounted (see Accordion).
 - The library does not load fonts (Rubik for headings, Inter for body text); the app using it must.
 
 ## Git

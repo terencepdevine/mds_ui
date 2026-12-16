@@ -1,0 +1,73 @@
+@use "../../styles/mixins/typography" as *;
+
+// Breadcrumbs component styles
+// Uses BEM methodology and CSS custom properties
+// Figma: MDS.Components.Web — node 142:1646 ("Pagination / List"), items from
+// "System Name" (State=Default / State=Disabled)
+
+.breadcrumbs {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 var(--spacing-7, 24px);
+  border-bottom: var(--border-width-xs, 1px) solid var(--border-primary, #27272a);
+  // Figma draws this as a separate surface/l1 layer at 92% opacity over a
+  // 12px backdrop blur; here it's one translucent background on the element
+  background-color: color-mix(in srgb, var(--surface-l1, #121214) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-3, 8px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3, 8px);
+    min-height: 40px;
+  }
+
+  // Text/XS/Regular
+  &__link,
+  &__text {
+    @include text(xs);
+    color: var(--content-primary, #ffffff);
+    white-space: nowrap;
+  }
+
+  &__link {
+    text-decoration: none;
+    transition: color var(--duration-fast, 120ms) var(--ease-out, ease-out);
+
+    // Not in the Figma design: link hover color
+    &:hover {
+      color: var(--content-link-hover, #8ec5ff);
+    }
+
+    &:focus-visible {
+      outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+      outline-offset: 2px;
+    }
+  }
+
+  // Figma "State=Disabled": the current page
+  &__text--current {
+    color: var(--content-disabled, #808080);
+  }
+
+  // Masked SVG painted with the border color token
+  &__separator {
+    display: block;
+    flex-shrink: 0;
+    width: 11px;
+    height: 40px;
+    background-color: var(--border-primary, #27272a);
+    -webkit-mask: url("../../assets/icons/breadcrumbs-separator.svg") center / contain no-repeat;
+    mask: url("../../assets/icons/breadcrumbs-separator.svg") center / contain no-repeat;
+  }
+}

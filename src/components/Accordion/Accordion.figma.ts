@@ -1,24 +1,24 @@
-// url=https://www.figma.com/design/feMlcOYj2Tp2NX7c477S6V/MDS.Components.Web?node-id=94-462
+// url=https://www.figma.com/design/feMlcOYj2Tp2NX7c477S6V/MDS.Components.Web?node-id=137-1485
 // source=https://github.com/terencepdevine/mds_ui/blob/master/src/components/Accordion/Accordion.tsx
-// component=AccordionItem
+// component=Accordion
 
 import figma from "figma"
 
-const headline = figma.selectedInstance.getString("Headline")
-const text = figma.selectedInstance.getString("Text")
-const defaultOpen = figma.selectedInstance.getEnum("State", {
-  Active: true,
-  Inactive: false,
+const defaultOpen = figma.selectedInstance.getEnum("Status", {
+  Open: true,
+  Closed: undefined,
 })
 
 export default {
-  id: "AccordionItem",
-  imports: ['import { AccordionItem } from "./Accordion"'],
-  example: figma.code`<AccordionItem${figma.helpers.react.renderProp(
-    "headline",
-    headline,
-  )}${figma.helpers.react.renderProp("defaultOpen", defaultOpen)}>
-      ${figma.helpers.react.renderChildren(text)}
-    </AccordionItem>`,
+  id: "Accordion",
+  imports: ['import { Accordion, AccordionItem, IconDownload } from "@mds/ui"'],
+  example: figma.code`<Accordion
+  heading="Heading"
+  subheading="Sub Heading"${figma.helpers.react.renderProp("defaultOpen", defaultOpen)}
+>
+  <AccordionItem href={fileUrl} icon={<IconDownload />}>
+    Label
+  </AccordionItem>
+</Accordion>`,
   metadata: { nestable: true },
 }

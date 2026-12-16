@@ -12,7 +12,8 @@
   box-sizing: border-box;
   width: 100%;
   padding: var(--spacing-3, 8px);
-  border-bottom: var(--border-width-xs, 1px) solid var(--border-primary, #27272a);
+  border-bottom: var(--border-width-xs, 1px) solid
+    var(--border-primary, #27272a);
   background-color: var(--surface-l1, #121214);
 
   &__title {

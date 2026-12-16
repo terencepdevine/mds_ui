@@ -1,3 +1,5 @@
 export { cn } from './cn';
-export { LinkProvider, useLinkComponent } from './link';
-export type { LinkComponent, LinkProviderProps } from './link';
+export { LinkProvider } from './link';
+export type { LinkProviderProps } from './link';
+export { useLinkComponent } from './linkContext';
+export type { LinkComponent } from './linkContext';

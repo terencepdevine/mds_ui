@@ -1,0 +1,233 @@
+@use "../../styles/mixins/typography" as *;
+
+// SidebarNav component styles
+// Uses BEM methodology and CSS custom properties
+// Figma: MDS.Components.Web — "Sidebar Navigation" page (146:1719):
+//   sections 146:1898, items 146:2016, sub items 146:2155
+// Transitions from the Figma prototype: hover is Dissolve and open/close is
+// Smart Animate, both Ease Out 150ms.
+
+$transition: var(--duration-normal, 150ms) var(--ease-out, ease-out);
+
+.sidebar-nav {
+  width: 100%;
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: var(--spacing-3, 8px) 0;
+    list-style: none;
+  }
+}
+
+// Shared by sections (level 1) and items (level 2)
+@mixin branch {
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3, 8px);
+    color: var(--content-primary, #ffffff);
+    transition: color $transition, background-color $transition;
+  }
+
+  &__label {
+    display: flex;
+    flex: 1 0 0;
+    align-items: center;
+    gap: var(--spacing-3, 8px);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+      outline-offset: 2px;
+    }
+  }
+
+  &__text {
+    flex: 1 0 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Sized in CSS so an app's global img/svg rules can't stretch the icon
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+
+    > img,
+    > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__toggle {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+      outline-offset: 2px;
+    }
+  }
+
+  // Masked SVG painted with the row color. Points down when closed, up when
+  // open.
+  &__chevron {
+    display: block;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    -webkit-mask: url("../../assets/icons/chevron-down.svg") center / contain
+      no-repeat;
+    mask: url("../../assets/icons/chevron-down.svg") center / contain no-repeat;
+    transition: transform $transition;
+  }
+
+  &--open > &__row {
+    color: var(--content-link, #51a2ff);
+  }
+
+  &--open > &__row &__chevron {
+    transform: rotate(180deg);
+  }
+
+  // Figma "Hover" / "Open Hover"
+  & > &__row:hover {
+    color: var(--content-link-hover, #8ec5ff);
+  }
+
+  // Grows from 0 to its content's height. Closed content is also hidden
+  // (after the transition) so it's out of the tab order and accessibility tree.
+  &__content {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows $transition,
+      visibility 0s linear var(--duration-normal, 150ms);
+  }
+
+  &--open > &__content {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows $transition, visibility 0s;
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    list-style: none;
+    transition: padding $transition, border-width $transition;
+  }
+}
+
+// Level 1. Text/S/Bold
+.sidebar-nav-section {
+  @include branch;
+
+  &__row {
+    @include text(s, bold);
+    padding: var(--spacing-3, 8px) var(--spacing-5, 16px);
+  }
+
+  &__panel {
+    gap: var(--spacing-2, 4px);
+    padding: var(--spacing-3, 8px);
+    border: var(--border-width-xs, 1px) solid var(--border-primary, #27272a);
+    border-left: none;
+    border-right: none;
+    background-color: var(--surface-l2, #161619);
+  }
+
+  // Padding and borders collapse with the height
+  &:not(&--open) > &__content > &__panel {
+    padding-block: 0;
+    border-block-width: 0;
+  }
+}
+
+// Level 2. Text/XS/Bold
+.sidebar-nav-item {
+  @include branch;
+
+  &__row {
+    @include text(xs, bold);
+    padding: var(--spacing-2, 4px) var(--spacing-3, 8px);
+    border-radius: var(--radius-xs, 2px);
+  }
+
+  // Figma "Active" / "Active Hover": the current page
+  &--active > &__row {
+    border-radius: var(--radius-s, 4px);
+    background-color: var(--surface-l0, #09090b);
+    color: var(--content-link, #51a2ff);
+  }
+
+  &--active > &__row:hover {
+    color: var(--content-link-hover, #8ec5ff);
+  }
+
+  // 8px gap to the row plus 8px of slot padding above, 8px below
+  &__panel {
+    padding: var(--spacing-5, 16px) 0 var(--spacing-3, 8px);
+  }
+
+  &:not(&--open) > &__content > &__panel {
+    padding-block: 0;
+  }
+}
+
+// Level 3. Text/XS/Regular (Figma layers still use the old "body/xs/base")
+.sidebar-nav-sub-item {
+  &__link {
+    @include text(xs);
+    display: block;
+    padding: var(--spacing-2, 4px) var(--spacing-3, 8px);
+    border-radius: var(--radius-s, 4px);
+    color: var(--content-primary, #ffffff);
+    text-decoration: none;
+    transition: color $transition, background-color $transition;
+
+    // Figma "Hover"
+    &:hover {
+      background-color: var(--surface-l1, #121214);
+      color: var(--content-link-hover, #8ec5ff);
+    }
+
+    // Figma "Active": the current page
+    &--active,
+    &--active:hover {
+      background-color: var(--surface-l0, #09090b);
+      color: var(--content-link, #51a2ff);
+    }
+
+    &:focus-visible {
+      outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+      outline-offset: -2px;
+    }
+  }
+}
