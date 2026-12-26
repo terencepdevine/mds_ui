@@ -1,0 +1,19 @@
+// IconEllipsisVertical masks, one drawing per size
+// Figma: MDS.Components.Web — node 182:439 ("icon / ellipsis vertical")
+
+.icon--ellipsis-vertical {
+  &.icon--sm {
+    -webkit-mask-image: url("../../assets/icons/ellipsis-vertical-sm.svg");
+    mask-image: url("../../assets/icons/ellipsis-vertical-sm.svg");
+  }
+
+  &.icon--md {
+    -webkit-mask-image: url("../../assets/icons/ellipsis-vertical-md.svg");
+    mask-image: url("../../assets/icons/ellipsis-vertical-md.svg");
+  }
+
+  &.icon--lg {
+    -webkit-mask-image: url("../../assets/icons/ellipsis-vertical-lg.svg");
+    mask-image: url("../../assets/icons/ellipsis-vertical-lg.svg");
+  }
+}
