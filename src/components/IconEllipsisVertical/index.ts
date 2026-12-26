@@ -1,0 +1,1 @@
+export { IconEllipsisVertical } from './IconEllipsisVertical';
