@@ -1,0 +1,288 @@
+@use "../../styles/mixins/typography" as *;
+
+// Combobox component styles
+// Uses BEM methodology and CSS custom properties
+// Figma: MDS.Components.Web — node 230:1115 ("Combobox", State=default, open
+// and active), with "Combobox Arrow" (227:1065), the list item (241:1246)
+// and the chip (241:1346). Label and secondary text: node 262:1608.
+
+.combobox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3, 8px);
+  width: 100%;
+
+  // Heading/XS
+  &__label {
+    @include heading(xs);
+    display: flex;
+    gap: var(--spacing-2, 4px);
+    color: var(--content-primary, #ffffff);
+  }
+
+  &__required {
+    color: var(--content-negative, #ff6467);
+  }
+
+  // Text/2XS/Italic
+  &__description {
+    @include text(2xs, italic);
+    margin: 0;
+    color: var(--content-tertiary, #b3b3b3);
+  }
+
+  // Positions the list under the field
+  &__control {
+    position: relative;
+  }
+
+  &__field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3, 8px);
+    box-sizing: border-box;
+    min-height: 42px;
+    padding: var(--spacing-2, 4px) var(--spacing-3, 8px) var(--spacing-2, 4px)
+      var(--spacing-2, 4px);
+    border: var(--border-width-xs, 1px) solid var(--surface-l4, #1f1f22);
+    border-radius: var(--radius-m, 8px);
+    background-color: var(--surface-l2, #161619);
+    transition: border-color var(--duration-normal) var(--ease-out);
+  }
+
+  // Figma draws the 2px ring as a box layered behind the field
+  &--open &__field {
+    border-color: var(--border-tertiary, #47474e);
+    outline: var(--border-width-m, 2px) solid var(--border-primary, #27272a);
+  }
+
+  // The whole field is the button; chips sit above it
+  &__trigger {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: none;
+    border-radius: inherit;
+    background: none;
+    cursor: pointer;
+
+    // Just outside the field's 1px border and 2px open ring
+    &:focus-visible {
+      outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  &__values {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2, 4px);
+    min-width: 0;
+    // Clicks between chips reach the trigger underneath
+    pointer-events: none;
+  }
+
+  // Text/S/Italic
+  &__placeholder {
+    @include text(s, italic);
+    padding: var(--spacing-2, 4px) 0 var(--spacing-2, 4px) var(--spacing-3, 8px);
+    color: var(--content-disabled, #808080);
+  }
+
+  &__chip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2, 4px);
+    padding: var(--spacing-3, 8px);
+    border: none;
+    border-radius: var(--radius-s, 4px);
+    background-color: var(--surface-l4, #1f1f22);
+    color: var(--content-secondary, #e6e6e6);
+    cursor: pointer;
+    pointer-events: auto;
+
+    &:hover .combobox__chip-icon {
+      color: var(--content-link-hover, #8ec5ff);
+    }
+
+    &:focus-visible {
+      outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  // Text/XS/Bold, set solid as in Figma
+  &__chip-label {
+    @include text(xs, bold);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  &__chip-icon {
+    color: var(--content-link, #51a2ff);
+    transition: color var(--duration-normal) var(--ease-out);
+  }
+
+  &__arrow {
+    position: relative;
+    display: flex;
+    padding: var(--spacing-1, 2px);
+    border-radius: var(--radius-s, 4px);
+    color: var(--content-link, #51a2ff);
+    pointer-events: none;
+    transition: background-color var(--duration-normal) var(--ease-out),
+      color var(--duration-normal) var(--ease-out);
+  }
+
+  &__trigger:hover ~ &__arrow {
+    background-color: var(--surface-l3, #1c1c1f);
+    color: var(--content-link-hover, #8ec5ff);
+  }
+
+  &--open &__arrow {
+    background-color: var(--surface-l3, #1c1c1f);
+  }
+
+  &__arrow-icon {
+    transition: transform var(--duration-normal) var(--ease-out);
+  }
+
+  &--open &__arrow-icon {
+    transform: rotate(180deg);
+  }
+
+  &--disabled &__field {
+    opacity: 0.5;
+  }
+
+  // Opens 4px under the field, across its full width
+  &__list {
+    position: absolute;
+    top: calc(100% + var(--spacing-2, 4px));
+    right: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2, 4px);
+    box-sizing: border-box;
+    max-height: 220px;
+    margin: 0;
+    // 2px plus the 10px scrollbar gutter makes Figma's 12px right inset
+    padding: var(--spacing-2, 4px) var(--spacing-1, 2px) var(--spacing-2, 4px)
+      var(--spacing-2, 4px);
+    overflow-y: auto;
+    list-style: none;
+    border: var(--border-width-xs, 1px) solid var(--surface-l4, #1f1f22);
+    border-radius: var(--radius-m, 8px);
+    background-color: var(--surface-l2, #161619);
+
+    // The Figma scrollbar: a 4px rounded thumb 5px in from the edge, in a
+    // track 5px short of the top and bottom. Always reserved, so the content
+    // keeps the same right inset whether or not the list scrolls.
+    // Set explicitly so an app that hides scrollbars globally doesn't hide
+    // this one: Chrome ignores ::-webkit-scrollbar unless scrollbar-width is
+    // auto, and display undoes a `display: none` reset.
+    scrollbar-gutter: stable;
+    scrollbar-width: auto;
+
+    &::-webkit-scrollbar {
+      display: block;
+      width: 10px;
+    }
+
+    &::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-thumb {
+      border-right: 5px solid transparent;
+      border-left: 1px solid transparent;
+      border-radius: var(--radius-xs, 2px);
+      background-clip: padding-box;
+    }
+
+    &::-webkit-scrollbar-track {
+      margin-block: 5px;
+      background-color: var(--surface-l1, #101011);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--surface-l6, #27272a);
+    }
+
+    // Browsers without the ::-webkit-scrollbar styles get a thin one in the
+    // same colors
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-width: thin;
+      scrollbar-color: var(--surface-l6, #27272a) var(--surface-l1, #101011);
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__option {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: var(--spacing-1, 2px);
+    padding: var(--spacing-2, 4px) var(--spacing-3, 8px);
+    border-radius: var(--radius-s, 4px);
+    color: var(--content-secondary, #e6e6e6);
+    cursor: pointer;
+    transition: background-color var(--duration-normal) var(--ease-out),
+      color var(--duration-normal) var(--ease-out);
+
+    &--highlighted {
+      background-color: var(--surface-l3, #1c1c1f);
+      color: var(--content-link-hover, #8ec5ff);
+    }
+
+    &--selected {
+      background-color: var(--surface-l4, #1f1f22);
+      color: var(--content-link, #51a2ff);
+    }
+
+    &--disabled {
+      color: var(--content-disabled, #808080);
+      cursor: not-allowed;
+    }
+  }
+
+  &__option-name {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2, 4px);
+  }
+
+  // Text/XS/Bold
+  &__option-label {
+    @include text(xs, bold);
+  }
+
+  // Text/2XS/Italic
+  &__option-description {
+    @include text(2xs, italic);
+    color: var(--content-tertiary, #b3b3b3);
+  }
+
+  &__option--highlighted &__option-description,
+  &__option--selected &__option-description {
+    color: var(--content-link-hover, #8ec5ff);
+  }
+
+  &__option--disabled &__option-description {
+    color: var(--content-disabled, #808080);
+  }
+}

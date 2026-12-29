@@ -1,0 +1,19 @@
+// IconX masks, one drawing per size
+// Figma: MDS.Components.Web — node 255:1542 ("icon / x")
+
+.icon--x {
+  &.icon--sm {
+    -webkit-mask-image: url("../../assets/icons/x-sm.svg");
+    mask-image: url("../../assets/icons/x-sm.svg");
+  }
+
+  &.icon--md {
+    -webkit-mask-image: url("../../assets/icons/x-md.svg");
+    mask-image: url("../../assets/icons/x-md.svg");
+  }
+
+  &.icon--lg {
+    -webkit-mask-image: url("../../assets/icons/x-lg.svg");
+    mask-image: url("../../assets/icons/x-lg.svg");
+  }
+}

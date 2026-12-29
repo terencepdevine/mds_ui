@@ -1,0 +1,15 @@
+@use "../../styles/mixins/breakpoints" as *;
+
+// Grid component styles
+// Mobile first: one column, then three even columns from the m breakpoint.
+// 24px between columns and rows.
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-7, 24px);
+
+  @include bp(m) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
