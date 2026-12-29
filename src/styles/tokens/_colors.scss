@@ -147,7 +147,8 @@
   --zinc-850: #1f1f22;
   --zinc-875: #1c1c1f;
   --zinc-900: #161619;
-  --zinc-925: #121214;
+  // --zinc-925: #121214;
+  --zinc-925: #101011;
   --zinc-950: #09090b;
   --zinc-975: #040506;
 
@@ -176,8 +177,8 @@
 
   // Border
   --border-primary: var(--zinc-800);
-  --border-secondary: var(--zinc-775);
-  --border-tertiary: var(--zinc-750);
+  --border-secondary: var(--zinc-750);
+  --border-tertiary: var(--zinc-700);
   --border-disabled: var(--zinc-500);
   --border-action: var(--blue-400);
   --border-inverse: var(--black);
@@ -214,6 +215,7 @@
 
   // Surface (L0 is the page, higher levels sit on top)
   --surface-l0: var(--zinc-950);
+  // --surface-l1: var(--zinc-925);
   --surface-l1: var(--zinc-925);
   --surface-l2: var(--zinc-900);
   --surface-l3: var(--zinc-875);

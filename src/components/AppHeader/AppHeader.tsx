@@ -28,10 +28,12 @@ export const AppHeader = React.forwardRef<HTMLElement, AppHeaderProps>(
       <div className="app-header__primary">
         {logo}
         <nav aria-label={navLabel}>
-          <ul className="app-header__list">{children}</ul>
+          <ul className="app-header__list app-header__list--primary">{children}</ul>
         </nav>
       </div>
-      {secondary && <ul className="app-header__list">{secondary}</ul>}
+      {secondary && (
+        <ul className="app-header__list app-header__list--secondary">{secondary}</ul>
+      )}
     </header>
   ),
 );
@@ -66,7 +68,7 @@ export const AppHeaderLogo = React.forwardRef<HTMLAnchorElement, AppHeaderLogoPr
 AppHeaderLogo.displayName = "AppHeaderLogo";
 
 export const AppHeaderItem = React.forwardRef<HTMLAnchorElement, AppHeaderItemProps>(
-  ({ href, icon, label, active = false, className, ...props }, ref) => {
+  ({ href, icon: Icon, label, active = false, className, ...props }, ref) => {
     const Link = useLinkComponent();
 
     return (
@@ -82,14 +84,10 @@ export const AppHeaderItem = React.forwardRef<HTMLAnchorElement, AppHeaderItemPr
           aria-current={active ? "page" : undefined}
           {...props}
         >
-          <img
-            className="app-header-item__icon"
-            src={icon}
-            width={24}
-            height={24}
-            alt=""
-            aria-hidden="true"
-          />
+          {/* Each size is its own drawing: md (20px) in the mobile bar, lg
+              (24px) in the desktop rail. CSS shows the one that applies. */}
+          <Icon size="md" className="app-header-item__icon app-header-item__icon--md" />
+          <Icon size="lg" className="app-header-item__icon app-header-item__icon--lg" />
           <span className="app-header-item__label">{label}</span>
         </Link>
       </li>

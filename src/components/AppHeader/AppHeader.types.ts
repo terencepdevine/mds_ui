@@ -1,5 +1,7 @@
+import type { IconProps } from '../Icon/Icon.types';
 import {
   AnchorHTMLAttributes,
+  ComponentType,
   HTMLAttributes,
   LiHTMLAttributes,
   MouseEventHandler,
@@ -61,9 +63,10 @@ export interface AppHeaderItemProps
   href: string;
 
   /**
-   * Icon image source (24×24), e.g. iconBook
+   * Icon component, e.g. IconBookmark. The item renders it at md (20px) in
+   * the mobile bar and lg (24px) in the desktop rail, in the link color.
    */
-  icon: string;
+  icon: ComponentType<IconProps>;
 
   /**
    * Text under the icon

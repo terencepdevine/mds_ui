@@ -1,45 +1,66 @@
+@use "../../styles/mixins/breakpoints" as *;
 @use "../../styles/mixins/typography" as *;
 
 // AppHeader component styles
 // Uses BEM methodology and CSS custom properties
-// Figma: MDS.Components.Web — node 121:207 ("AppHeader")
+// Figma: MDS.Components.Web — node 192:155 ("AppHeader", Size=Mobile and
+// Size=Desktop). Mobile first: a bar across the top, and from the m
+// breakpoint up the rail down the left side.
 
 .app-header {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
-  width: 80px;
-  height: 100%;
-  padding: var(--spacing-3, 8px);
+  width: 100%;
+  padding: var(--spacing-3, 8px) var(--spacing-5, 16px);
   background-color: var(--surface-l0, #09090b);
+
+  @include bp(m) {
+    flex-direction: column;
+    width: 80px;
+    height: 100%;
+    padding: var(--spacing-3, 8px);
+  }
 
   &__primary {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     gap: var(--spacing-4, 12px);
-    width: 100%;
+
+    @include bp(m) {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
   }
 
   &__list {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     gap: var(--spacing-3, 8px);
-    width: 100%;
     margin: 0;
     padding: 0;
     list-style: none;
+
+    @include bp(m) {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
   }
 }
 
 .app-header-logo {
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: var(--spacing-3, 8px);
   padding: var(--spacing-2, 4px) 0;
   text-decoration: none;
+
+  @include bp(m) {
+    flex-direction: column;
+  }
 
   &:focus-visible {
     outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
@@ -50,14 +71,26 @@
   &__icon {
     display: block;
     flex-shrink: 0;
-    width: 27px;
-    height: 32px;
+    width: 20px;
+    height: 23px;
+
+    @include bp(m) {
+      width: 27px;
+      height: 32px;
+    }
   }
 
-  // Heading/2XS
+  // Mobile: Heading/2XS at 16px with 2px letter spacing (no Figma style).
+  // Desktop: Heading/2XS.
   &__text {
     @include heading(2xs);
+    font-size: var(--font-size-md, 16px);
+    letter-spacing: 0.125em;
     color: var(--content-primary, #ffffff);
+
+    @include bp(m) {
+      @include heading(2xs);
+    }
   }
 }
 
@@ -69,12 +102,16 @@
     justify-content: center;
     gap: var(--spacing-2, 4px);
     box-sizing: border-box;
-    width: 100%;
-    height: 64px;
-    padding: var(--spacing-3, 8px) var(--spacing-2, 4px);
+    padding: var(--spacing-4, 12px) var(--spacing-3, 8px);
     border-radius: var(--radius-s, 4px);
     color: var(--content-secondary, #e6e6e6);
     text-decoration: none;
+
+    @include bp(m) {
+      width: 100%;
+      height: 64px;
+      padding: var(--spacing-3, 8px) var(--spacing-2, 4px);
+    }
 
     &:hover,
     &--active {
@@ -91,17 +128,61 @@
     }
   }
 
-  &__icon {
+  // The Icon component, in the link color. Only one size shows: md in the
+  // mobile bar's secondary items, lg in the desktop rail. The main navigation
+  // shows labels only on mobile.
+  &__link &__icon {
+    display: none;
+    color: var(--content-link, #51a2ff);
+  }
+
+  .app-header__list--secondary &__link &__icon--md {
     display: block;
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
+  }
+
+  @include bp(m) {
+    .app-header__list--secondary &__link &__icon--md {
+      display: none;
+    }
+
+    &__link &__icon--lg {
+      display: block;
+    }
   }
 
   // Text/2XS/Bold
   &__label {
     @include text(2xs, bold);
     white-space: nowrap;
+  }
+
+  // Mobile: secondary items are 40px icon buttons; the label stays for
+  // screen readers
+  .app-header__list--secondary &__link {
+    width: 40px;
+    height: 40px;
+    padding: var(--spacing-3, 8px) var(--spacing-2, 4px);
+
+    @include bp(m) {
+      width: 100%;
+      height: 64px;
+    }
+  }
+
+  .app-header__list--secondary &__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+
+    @include bp(m) {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+    }
   }
 }
 
@@ -112,13 +193,18 @@
 
   &__trigger {
     display: block;
-    width: 64px;
-    height: 64px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: none;
     border-radius: var(--radius-s, 4px);
     background: none;
     cursor: pointer;
+
+    @include bp(m) {
+      width: 64px;
+      height: 64px;
+    }
 
     &:focus-visible {
       outline: var(--border-width-m, 2px) solid var(--border-focus, #51a2ff);
@@ -134,11 +220,13 @@
     border-radius: var(--radius-s, 4px);
   }
 
-  // Opens beside the rail: the thumbnail's right edge is 8px inside it
+  // Mobile: opens under the bar, lined up with the thumbnail's right edge.
+  // Desktop: opens beside the rail (the thumbnail's right edge is 8px
+  // inside it).
   &__menu {
     position: absolute;
-    bottom: 0;
-    left: calc(100% + var(--spacing-3, 8px));
+    top: calc(100% + var(--spacing-3, 8px));
+    right: 0;
     z-index: 100;
     display: flex;
     flex-direction: column;
@@ -150,6 +238,13 @@
     list-style: none;
     border-top: var(--border-width-xs, 1px) solid var(--border-secondary, #2d2d31);
     background-color: var(--surface-l2, #161619);
+
+    @include bp(m) {
+      top: auto;
+      right: auto;
+      bottom: 0;
+      left: calc(100% + var(--spacing-3, 8px));
+    }
 
     &[hidden] {
       display: none;

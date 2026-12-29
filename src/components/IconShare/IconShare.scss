@@ -1,0 +1,19 @@
+// IconShare masks, one drawing per size
+// Figma: MDS.Components.Web — node 197:397 ("icon / share")
+
+.icon--share {
+  &.icon--sm {
+    -webkit-mask-image: url("../../assets/icons/share-sm.svg");
+    mask-image: url("../../assets/icons/share-sm.svg");
+  }
+
+  &.icon--md {
+    -webkit-mask-image: url("../../assets/icons/share-md.svg");
+    mask-image: url("../../assets/icons/share-md.svg");
+  }
+
+  &.icon--lg {
+    -webkit-mask-image: url("../../assets/icons/share-lg.svg");
+    mask-image: url("../../assets/icons/share-lg.svg");
+  }
+}
