@@ -1,4 +1,5 @@
 @use "../../styles/mixins/typography" as *;
+@use "../../styles/mixins/scrollbar" as *;
 
 // Combobox component styles
 // Uses BEM methodology and CSS custom properties
@@ -189,43 +190,10 @@
     border-radius: var(--radius-m, 8px);
     background-color: var(--surface-l2, #161619);
 
-    // The Figma scrollbar: a 4px rounded thumb 5px in from the edge, in a
-    // track 5px short of the top and bottom. Always reserved, so the content
-    // keeps the same right inset whether or not the list scrolls.
-    // Set explicitly so an app that hides scrollbars globally doesn't hide
-    // this one: Chrome ignores ::-webkit-scrollbar unless scrollbar-width is
-    // auto, and display undoes a `display: none` reset.
+    // The MDS scrollbar, always reserved so the content keeps the same right
+    // inset whether or not the list scrolls
     scrollbar-gutter: stable;
-    scrollbar-width: auto;
-
-    &::-webkit-scrollbar {
-      display: block;
-      width: 10px;
-    }
-
-    &::-webkit-scrollbar-track,
-    &::-webkit-scrollbar-thumb {
-      border-right: 5px solid transparent;
-      border-left: 1px solid transparent;
-      border-radius: var(--radius-xs, 2px);
-      background-clip: padding-box;
-    }
-
-    &::-webkit-scrollbar-track {
-      margin-block: 5px;
-      background-color: var(--surface-l1, #101011);
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background-color: var(--surface-l6, #27272a);
-    }
-
-    // Browsers without the ::-webkit-scrollbar styles get a thin one in the
-    // same colors
-    @supports not selector(::-webkit-scrollbar) {
-      scrollbar-width: thin;
-      scrollbar-color: var(--surface-l6, #27272a) var(--surface-l1, #101011);
-    }
+    @include scrollbar;
 
     &[hidden] {
       display: none;

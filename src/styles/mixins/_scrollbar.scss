@@ -1,0 +1,62 @@
+// The MDS scrollbar, from the Figma Combobox list (node 231:1141): a 4px
+// rounded thumb 5px in from the edge, in a track 5px short of each end.
+//
+// Include it on a scrolling element, or on `*` to style every scrollbar in
+// an app (components in this library include it themselves):
+//
+//   @use "@mds/ui/mixins/scrollbar" as *;
+//   * { @include scrollbar; }
+//
+// Chrome, Edge and Safari draw it with the ::-webkit-scrollbar parts, which
+// they only honor while scrollbar-width and scrollbar-color are unset.
+// Firefox has no such parts and gets a thin scrollbar in the same colors.
+
+@mixin scrollbar {
+  // 10px: 1px space, the 4px thumb, 5px to the edge
+  &::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  &::-webkit-scrollbar-track,
+  &::-webkit-scrollbar-thumb {
+    border: 0 solid transparent;
+    border-radius: var(--radius-xs, 2px);
+    background-clip: padding-box;
+  }
+
+  &::-webkit-scrollbar-track:vertical,
+  &::-webkit-scrollbar-thumb:vertical {
+    border-width: 0 5px 0 1px;
+  }
+
+  &::-webkit-scrollbar-track:horizontal,
+  &::-webkit-scrollbar-thumb:horizontal {
+    border-width: 1px 0 5px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: var(--surface-l1, #101011);
+  }
+
+  &::-webkit-scrollbar-track:vertical {
+    margin-block: 5px;
+  }
+
+  &::-webkit-scrollbar-track:horizontal {
+    margin-inline: 5px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--surface-l6, #27272a);
+  }
+
+  &::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-l6, #27272a) var(--surface-l1, #101011);
+  }
+}
